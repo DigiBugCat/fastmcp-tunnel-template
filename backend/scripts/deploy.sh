@@ -70,7 +70,7 @@ if not found:
 env_path.write_text("\n".join(out) + "\n", encoding="utf-8")
 PY
 
-# Bring up app + cloudflared.
-docker compose -f backend/docker-compose.yml up -d app cloudflared
+# Bring up app + cloudflared + watchtower.
+docker compose -f backend/docker-compose.yml up -d app cloudflared watchtower
 
 echo "Deployed. Hostname: https://${SUBDOMAIN}.${DOMAIN}"

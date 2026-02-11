@@ -12,7 +12,7 @@ help:
 	@echo "Docker:"
 	@echo "  make build              Build app image"
 	@echo "  make up                 Start app (no tunnel)"
-	@echo "  make up-tunnel          Start app + cloudflared (requires valid CF_TUNNEL_TOKEN)"
+	@echo "  make up-tunnel          Start app + cloudflared + watchtower (requires valid CF_TUNNEL_TOKEN)"
 	@echo "  make down               Stop containers"
 	@echo "  make ps                 Show container status"
 	@echo "  make logs-app           Tail app logs"
@@ -41,7 +41,7 @@ up:
 
 .PHONY: up-tunnel
 up-tunnel:
-	$(COMPOSE) up -d app cloudflared
+	$(COMPOSE) up -d app cloudflared watchtower
 
 .PHONY: down
 down:
