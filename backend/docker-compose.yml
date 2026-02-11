@@ -1,0 +1,37 @@
+services:
+  app:
+    image: ghcr.io/${GITHUB_OWNER:-example}/MY_MCP_PROJECT:latest
+    build:
+      context: .
+    restart: unless-stopped
+    labels:
+      - "com.centurylinklabs.watchtower.scope=MY_MCP_PROJECT"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3000
+      - MCP_PATH=/mcp
+      - HEALTH_PATH=/healthz
+      # TODO: Add your project-specific environment variables here
+    expose:
+      - "3000"
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: MY_MCP_PROJECT-cloudflared
+    restart: unless-stopped
+    depends_on:
+      - app
+    command: tunnel --no-autoupdate run --token ${CF_TUNNEL_TOKEN}
+
+  watchtower:
+    image: containrrr/watchtower:latest
+    container_name: MY_MCP_PROJECT-watchtower
+    restart: unless-stopped
+    environment:
+      - WATCHTOWER_CLEANUP=true
+      - WATCHTOWER_SCHEDULE=0 0 4 * * *
+      - WATCHTOWER_SCOPE=MY_MCP_PROJECT
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    labels:
+      - "com.centurylinklabs.watchtower.scope=MY_MCP_PROJECT"

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "MY_MCP_PROJECT-frontend"
+version = "0.1.0"
+description = "FastMCP proxy frontend for MY_MCP_PROJECT"
+requires-python = ">=3.12"
+dependencies = [
+  "fastmcp>=2.12.0",
+  "httpx>=0.28.0",
+]
+
+[project.scripts]
+MY_MCP_PROJECT-frontend = "server:cli"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
